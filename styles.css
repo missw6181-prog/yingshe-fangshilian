@@ -1,0 +1,223 @@
+:root {
+  color-scheme: dark;
+  --ink: #0c0c0e;
+  --panel: #17171a;
+  --panel-2: #212125;
+  --line: rgba(255, 250, 235, 0.08);
+  --line-2: rgba(255, 250, 235, 0.15);
+  --text: #f5f3ee;
+  --muted: #8c887f;
+  --accent: #ffc61a;
+  --accent-2: #ff9d1a;
+  --accent-ink: #1d1600;
+  --accent-bg: rgba(255, 198, 26, 0.14);
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", "Helvetica Neue",
+    Arial, sans-serif;
+  --num: "DIN Alternate", "DIN Condensed", "Bahnschrift", "Barlow Condensed", "Roboto Condensed",
+    "Arial Narrow", var(--font);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar,
+main {
+  width: min(920px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.brand-logo,
+.hero-logo {
+  display: block;
+  background: #000;
+  object-fit: cover;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.brand span {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+main {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  width: 100%;
+  padding: 32px 0 48px;
+}
+
+.hero-logo {
+  width: 220px;
+  height: 220px;
+  border-radius: 22px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px var(--line),
+    0 0 40px rgba(255, 198, 26, 0.12);
+}
+
+.domains {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.domain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding: 14px 16px 14px 18px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.domain:hover,
+.domain:focus-visible {
+  background: var(--panel-2);
+  box-shadow: inset 0 0 0 1px rgba(255, 198, 26, 0.45);
+}
+
+.domain-main {
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(255, 198, 26, 0.16), transparent 52%),
+    var(--panel);
+}
+
+.domain-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.domain-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.domain-main .domain-label {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.domain-host {
+  font-family: var(--num);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.domain-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.domain:hover .domain-go,
+.domain:focus-visible .domain-go {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 720px) {
+  .topbar,
+  main {
+    width: min(920px, calc(100% - 28px));
+  }
+
+  .topbar {
+    height: 56px;
+  }
+
+  main {
+    min-height: auto;
+    align-items: stretch;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 22px;
+    padding: 28px 0 32px;
+  }
+
+  .hero-logo {
+    width: 148px;
+    height: 148px;
+    border-radius: 18px;
+  }
+
+  .domains {
+    width: 100%;
+  }
+
+  .domain {
+    min-height: 72px;
+    padding: 12px 12px 12px 14px;
+  }
+
+  .domain-host {
+    font-size: 22px;
+  }
+}
