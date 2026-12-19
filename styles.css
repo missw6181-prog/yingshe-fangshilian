@@ -42,6 +42,11 @@ a {
   text-decoration: none;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+}
+
 .topbar,
 main {
   width: min(920px, calc(100% - 40px));
@@ -106,6 +111,19 @@ main {
     0 0 40px rgba(255, 198, 26, 0.12);
 }
 
+.panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .domains {
   display: grid;
   gap: 12px;
@@ -125,7 +143,7 @@ main {
 }
 
 .domain:hover,
-.domain:focus-visible {
+.domain:focus-within {
   background: var(--panel-2);
   box-shadow: inset 0 0 0 1px rgba(255, 198, 26, 0.45);
 }
@@ -136,7 +154,7 @@ main {
     var(--panel);
 }
 
-.domain-copy {
+.domain-text {
   display: grid;
   gap: 4px;
   min-width: 0;
@@ -158,25 +176,50 @@ main {
   font-weight: 700;
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
+  user-select: all;
 }
 
-.domain-go {
+.domain-actions {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.domain-copy,
+.domain-go {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 64px;
   height: 36px;
   padding: 0 14px;
+  border: 0;
   border-radius: 10px;
-  background: var(--accent);
-  color: var(--accent-ink);
   font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
 }
 
-.domain:hover .domain-go,
-.domain:focus-visible .domain-go {
+.domain-copy {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--text);
+}
+
+.domain-copy:hover,
+.domain-copy:focus-visible {
+  background: var(--accent-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 198, 26, 0.45);
+}
+
+.domain-go {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.domain-go:hover,
+.domain-go:focus-visible {
   filter: brightness(1.08);
 }
 
@@ -208,16 +251,28 @@ main {
     border-radius: 18px;
   }
 
+  .panel,
   .domains {
     width: 100%;
+  }
+
+  .hint {
+    text-align: center;
   }
 
   .domain {
     min-height: 72px;
     padding: 12px 12px 12px 14px;
+    gap: 12px;
   }
 
   .domain-host {
     font-size: 22px;
+  }
+
+  .domain-copy,
+  .domain-go {
+    min-width: 56px;
+    padding: 0 12px;
   }
 }
